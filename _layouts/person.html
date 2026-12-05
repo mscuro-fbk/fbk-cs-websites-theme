@@ -60,7 +60,11 @@ layout: default
                 <div id="toc"></div>
 
                 <!-- PUBLICATIONS -->
-                {% assign publications = site.data.publications | where_exp: "p", "p.authors contains page.person" | where_exp: "p", "p.id_iris != nil" %}
+                {% comment %} Only publications registered in IRIS, unless the site sets person_publications_require_iris: false {% endcomment %}
+                {% assign publications = site.data.publications | where_exp: "p", "p.authors contains page.person" %}
+                {% unless site.person_publications_require_iris == false %}
+                    {% assign publications = publications | where_exp: "p", "p.id_iris != nil" %}
+                {% endunless %}
                 {% if publications and publications != empty %}
                     {% assign publicationsByYear = publications | group_by: "year" | sort: "name" | reverse %}
                     <section class="contains-publications mb-4">
