@@ -69,6 +69,8 @@ function updateNumberOfPublications() {
     var year = $(this).clone().children().remove().end().text().trim();
     var numberPublications = $(this).next("ul.publications").children("li:visible").length;
     $("#number-publications-" + year).text(numberPublications);
+    // Hide the years with no publication for the selected topics
+    $(this).toggle(numberPublications > 0);
   });
 }
 

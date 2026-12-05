@@ -30,10 +30,16 @@
                 {% if site.data.navigation %}
                     {% for item in site.data.navigation %}
                         {% if item.dropdown %}
+                            {% comment %} Active parent: the current page is its own link or one of its entries {% endcomment %}
+                            {% assign parentActive = false %}
+                            {% if page.url contains item.link %}{% assign parentActive = true %}{% endif %}
+                            {% for subitem in item.dropdown %}
+                                {% if subitem.link == page.url %}{% assign parentActive = true %}{% endif %}
+                            {% endfor %}
                             <div class="navbar-item has-dropdown is-hoverable {% if site.fixed_navbar == 'bottom' %} has-dropdown-up {% endif %}">
                                 <a
                                     href="{{ item.link | relative_url }}"
-                                    class="navbar-link {% if page.url contains item.link %}is-active{% endif %}"
+                                    class="navbar-link {% if parentActive %}is-active{% endif %}"
                                 >
                                     {{- item.name -}}
                                 </a>

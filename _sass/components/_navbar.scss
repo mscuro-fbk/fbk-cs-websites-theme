@@ -31,3 +31,19 @@ a.navbar-link {
     }
   }
 }
+
+/* Dropdowns use the theme colours, so they follow dark mode */
+@media screen and (min-width: 1024px) {
+  .navbar-dropdown {
+    background-color: var(--color-bg-elevated);
+    border-top-color: var(--color-border);
+  }
+
+  .navbar-dropdown a.navbar-item:not(.is-active) {
+    color: var(--color-text-primary);
+  }
+
+  .navbar-dropdown a.navbar-item:not(.is-active):hover {
+    background-color: var(--color-bg-surface);
+  }
+}
