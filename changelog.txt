@@ -2,6 +2,7 @@
 * Mark a dropdown menu item as active also when one of its entries is the current page
 * Use the theme colours for dropdown menus, so they follow dark mode
 * Hide publication years with no publication for the selected topics
+* Make the section titles in the sidebar of personal pages readable
 
 # 1.5.0
 * Update list-theses include to support sorting parameters
